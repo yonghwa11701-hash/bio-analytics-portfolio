@@ -11,8 +11,8 @@
     "ihc_colon_ruifrok2001": {
       "source": "Ruifrok & Johnston (2001) Anal. Quant. Cytol. Histol. 23:291-299 (scikit-image IHC)",
       "segmented_nuclei": 146,
-      "dab_positive_count": 0,
-      "dab_positive_pct": 0.0,
+      "dab_positive_count": 47,
+      "dab_positive_pct": 32.19,
       "median_area_px": 71.0
     }
   },

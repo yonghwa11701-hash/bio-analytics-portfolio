@@ -101,21 +101,20 @@ def plot_plasmid_and_gel(
             color="#111111",
         )
 
-    # Display key well-spaced diagnostic cut sites to prevent label crowding inside the MCS
+    # Display well-spaced diagnostic cut sites (combine adjacent MCS EcoRI/BamHI to avoid label collision)
     label_sites = [
-        ("EcoRI", sites["EcoRI"][0], 1.18),
-        ("BamHI", sites["BamHI"][0], 1.33),
-        ("NotI", sites["NotI"][0], 1.22),
-        ("NcoI", sites["NcoI"][2], 1.22),
-        ("NcoI", sites["NcoI"][3], 1.22),
+        ("MCS: EcoRI / BamHI\n(629 / 660 bp)", (sites["EcoRI"][0] + sites["BamHI"][0]) / 2.0, 1.24),
+        ("NotI\n(1401 bp)", sites["NotI"][0], 1.22),
+        ("NcoI\n(2486 bp)", sites["NcoI"][2], 1.22),
+        ("NcoI\n(3189 bp)", sites["NcoI"][3], 1.22),
     ]
-    for enz, pos, rad in label_sites:
+    for label_txt, pos, rad in label_sites:
         ang = 2 * np.pi * pos / n
         ax1.plot([ang, ang], [0.95, 1.07], color="#d62828", linewidth=1.3)
         ax1.text(
             ang,
             rad,
-            f"{enz}\n({pos} bp)",
+            label_txt,
             ha="center",
             va="center",
             fontsize=7.8,
@@ -149,6 +148,7 @@ def plot_plasmid_and_gel(
 
     for x_idx, (_, frags) in enumerate(lanes.items()):
         ax2.add_patch(plt.Rectangle((x_idx - 0.30, 4.18), 0.60, 0.08, color="#2b2f3a"))
+        prev_y = None
         for f in frags:
             y = bp_to_y(f)
             alpha = 0.95 if x_idx > 0 else 0.75
@@ -156,7 +156,11 @@ def plot_plasmid_and_gel(
             color = "#80ffdb" if x_idx > 0 else "#cbd5e1"
             ax2.hlines(y, x_idx - 0.28, x_idx + 0.28, colors=color, linewidth=lw, alpha=alpha)
             if x_idx > 0:
-                ax2.text(x_idx, y + 0.035, f"{f}", color="#e2e8f0", fontsize=7.0, ha="center", va="bottom")
+                if prev_y is not None and abs(prev_y - y) < 0.08:
+                    ax2.text(x_idx, y - 0.045, f"{f}", color="#e2e8f0", fontsize=6.9, ha="center", va="top")
+                else:
+                    ax2.text(x_idx, y + 0.035, f"{f}", color="#e2e8f0", fontsize=6.9, ha="center", va="bottom")
+                prev_y = y
 
     ax2.set_xticks(range(len(lane_names)))
     ax2.set_xticklabels(lane_names, fontsize=8.3, fontweight="bold")

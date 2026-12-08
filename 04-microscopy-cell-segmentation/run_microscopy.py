@@ -73,12 +73,13 @@ def run_real_microscopy_benchmarks() -> dict:
     h_u16 = (h_norm * 65535.0).astype(np.uint16)
     ihc_labels = segment_nuclei_watershed(h_u16, min_area_px=30, min_distance=6, min_snr=2.0)
 
-    dab_bg = float(np.median(dab_stain[ihc_labels == 0]))
-    dab_mad = float(np.median(np.abs(dab_stain[ihc_labels == 0] - dab_bg))) * 1.4826
-    dab_cutoff = dab_bg + 2.0 * max(dab_mad, 1e-4)
+    # QuPath-style cytoplasmic expansion (6 px ring around each nucleus) + Otsu DAB optical-density threshold
+    from skimage import filters
+    cell_regions = segmentation.expand_labels(ihc_labels, distance=6)
+    dab_cutoff = float(filters.threshold_otsu(dab_stain))
 
     props_h = measure.regionprops(ihc_labels, intensity_image=h_stain)
-    props_d = {p.label: p for p in measure.regionprops(ihc_labels, intensity_image=dab_stain)}
+    props_d = {p.label: p for p in measure.regionprops(cell_regions, intensity_image=dab_stain)}
     ihc_rows = []
     for p in props_h:
         dp = props_d[p.label]
@@ -88,7 +89,7 @@ def run_real_microscopy_benchmarks() -> dict:
                 "cell_id": int(p.label),
                 "area_px": int(p.area),
                 "hematoxylin_mean": round(float(p.intensity_mean), 4),
-                "dab_mean": round(d_mean, 4),
+                "dab_cell_mean": round(d_mean, 4),
                 "dab_positive": bool(d_mean > dab_cutoff),
             }
         )

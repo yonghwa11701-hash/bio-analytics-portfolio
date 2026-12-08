@@ -56,7 +56,7 @@
 ## 4. Real & Ground-Truth Microscopy Cell Quantification (`04-microscopy-cell-segmentation`)
 ### A. Real Published Microscopy Benchmarks
 - **Human Mitosis Fluorescence (`Moffat et al. 2006, Cell`, CC-0):** 270 segmented human nuclei, 19 condensed mitotic figures (mitotic index = 7.04%)
-- **Colon Tissue H&E/DAB IHC (`Ruifrok & Johnston 2001`):** 146 Hematoxylin-segmented nuclei after HED color deconvolution, 0 DAB+ (0.0%)
+- **Colon Tissue H&E/DAB IHC (`Ruifrok & Johnston 2001`):** 146 Hematoxylin-segmented nuclei after HED color deconvolution, 47 DAB+ (32.19%)
 
 ### B. Synthetic Ground-Truth Validation (6 FOVs, DAPI + Ki-67)
 - **Segmented Nuclei:** 298 across 6 FOVs (mean count accuracy = 96.13%, Ki-67+ MAE = 0.92 percentage points)

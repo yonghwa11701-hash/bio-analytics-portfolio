@@ -227,7 +227,8 @@ def test_generated_pipeline_outputs_exist_and_are_valid():
     phy = bio["phylogeny"]
     assert phy["human_vs_chimp_jc"] < phy["human_vs_mouse_jc"] < phy["human_vs_chicken_jc"] < phy["human_vs_zebrafish_jc"]
 
-    # Verify real published microscopy benchmarks
+    # Verify real published microscopy benchmarks (both fluorescence mitosis and cytoplasmic DAB+ IHC)
     mic = json.loads((ROOT / "04-microscopy-cell-segmentation/outputs/microscopy_summary.json").read_text())
     assert mic["real_benchmarks"]["human_mitosis_moffat2006"]["segmented_nuclei"] >= 150
     assert mic["real_benchmarks"]["ihc_colon_ruifrok2001"]["segmented_nuclei"] >= 80
+    assert 10.0 < mic["real_benchmarks"]["ihc_colon_ruifrok2001"]["dab_positive_pct"] < 90.0
