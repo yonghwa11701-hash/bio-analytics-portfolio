@@ -1,0 +1,483 @@
+{
+  "dose_response_fits": [
+    {
+      "compound": "Compound_A (Potent)",
+      "ic50_uM": 0.08161332137733165,
+      "ic50_ci95_low": 0.07629498634993814,
+      "ic50_ci95_high": 0.08754262788408106,
+      "hill_slope": 1.3612167948535263,
+      "bottom_pct": 6.90958619684442,
+      "top_pct": 99.99712363207357,
+      "r_squared": 0.9958833240839263,
+      "n_points": 40
+    },
+    {
+      "compound": "Compound_B (Moderate)",
+      "ic50_uM": 0.7842676840625894,
+      "ic50_ci95_low": 0.7084932998421417,
+      "ic50_ci95_high": 0.861921523700857,
+      "hill_slope": 1.0770678449317759,
+      "bottom_pct": 10.638426238199871,
+      "top_pct": 101.52990660649219,
+      "r_squared": 0.991289926232665,
+      "n_points": 40
+    },
+    {
+      "compound": "Compound_C (Weak)",
+      "ic50_uM": 6.2127080318299575,
+      "ic50_ci95_low": 4.4925010869089625,
+      "ic50_ci95_high": 9.64781849847869,
+      "hill_slope": 0.976273432569468,
+      "bottom_pct": 20.44097971809116,
+      "top_pct": 100.18020150044366,
+      "r_squared": 0.979594856403614,
+      "n_points": 40
+    }
+  ],
+  "qpcr_stats_log2_fc": {
+    "value_col": "log2_fold_change",
+    "recommended_test": "One-way ANOVA + Dunnett/Tukey",
+    "assumptions": {
+      "shapiro_wilk": {
+        "Vehicle": {
+          "W": 0.8710137225371419,
+          "p_value": 0.23027573967917292
+        },
+        "Compound_A_0.1uM": {
+          "W": 0.9315365914825637,
+          "p_value": 0.5920195208741679
+        },
+        "Compound_A_1.0uM": {
+          "W": 0.9129984256638135,
+          "p_value": 0.4564144064669483
+        },
+        "Compound_B_1.0uM": {
+          "W": 0.9597641251776597,
+          "p_value": 0.817920833048137
+        },
+        "Compound_C_1.0uM": {
+          "W": 0.9172639715522397,
+          "p_value": 0.4858767300514876
+        }
+      },
+      "all_normal_alpha_0.05": true,
+      "levene_stat": 1.0574082345748232,
+      "levene_p": 0.39808711460921503,
+      "equal_variance_alpha_0.05": true
+    },
+    "anova": {
+      "F": 174.0427853594258,
+      "p_value": 7.327165844750901e-18
+    },
+    "dunnett_vs_control": [
+      {
+        "treatment": "Compound_A_0.1uM",
+        "control": "Vehicle",
+        "statistic": 14.738421308813177,
+        "p_value": 0.0,
+        "stars": "****"
+      },
+      {
+        "treatment": "Compound_A_1.0uM",
+        "control": "Vehicle",
+        "statistic": 22.104713078619394,
+        "p_value": 0.0,
+        "stars": "****"
+      },
+      {
+        "treatment": "Compound_B_1.0uM",
+        "control": "Vehicle",
+        "statistic": 8.344118110930943,
+        "p_value": 5.0919954364125886e-08,
+        "stars": "****"
+      },
+      {
+        "treatment": "Compound_C_1.0uM",
+        "control": "Vehicle",
+        "statistic": 1.105284302007642,
+        "p_value": 0.6424706184421338,
+        "stars": "ns"
+      }
+    ],
+    "tukey_hsd": [
+      {
+        "group1": "Vehicle",
+        "group2": "Compound_A_0.1uM",
+        "mean_diff": -2.5246666666666666,
+        "p_value": 7.673861546209082e-13,
+        "stars": "****"
+      },
+      {
+        "group1": "Vehicle",
+        "group2": "Compound_A_1.0uM",
+        "mean_diff": -3.7865000000000006,
+        "p_value": 8.548717289613705e-15,
+        "stars": "****"
+      },
+      {
+        "group1": "Vehicle",
+        "group2": "Compound_B_1.0uM",
+        "mean_diff": -1.4293333333333347,
+        "p_value": 1.030942130553214e-07,
+        "stars": "****"
+      },
+      {
+        "group1": "Vehicle",
+        "group2": "Compound_C_1.0uM",
+        "mean_diff": -0.18933333333333321,
+        "p_value": 0.8021687033244593,
+        "stars": "ns"
+      },
+      {
+        "group1": "Compound_A_0.1uM",
+        "group2": "Compound_A_1.0uM",
+        "mean_diff": -1.261833333333334,
+        "p_value": 9.65766494775977e-07,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_A_0.1uM",
+        "group2": "Compound_B_1.0uM",
+        "mean_diff": 1.095333333333332,
+        "p_value": 1.0014545042125178e-05,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_A_0.1uM",
+        "group2": "Compound_C_1.0uM",
+        "mean_diff": 2.3353333333333333,
+        "p_value": 4.330868996760273e-12,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_A_1.0uM",
+        "group2": "Compound_B_1.0uM",
+        "mean_diff": 2.357166666666666,
+        "p_value": 3.5257352593021096e-12,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_A_1.0uM",
+        "group2": "Compound_C_1.0uM",
+        "mean_diff": 3.5971666666666673,
+        "p_value": 8.548717289613705e-15,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_B_1.0uM",
+        "group2": "Compound_C_1.0uM",
+        "mean_diff": 1.2400000000000015,
+        "p_value": 1.3042648592254125e-06,
+        "stars": "****"
+      }
+    ],
+    "kruskal_wallis": {
+      "H": 26.570427236315087,
+      "p_value": 2.4276818635062007e-05
+    },
+    "mann_whitney_vs_control_bh": [
+      {
+        "treatment": "Compound_A_0.1uM",
+        "control": "Vehicle",
+        "U": 36.0,
+        "p_raw": 0.0021645021645021645,
+        "p_adj_bh": 0.002886002886002886,
+        "stars": "**"
+      },
+      {
+        "treatment": "Compound_A_1.0uM",
+        "control": "Vehicle",
+        "U": 36.0,
+        "p_raw": 0.0021645021645021645,
+        "p_adj_bh": 0.002886002886002886,
+        "stars": "**"
+      },
+      {
+        "treatment": "Compound_B_1.0uM",
+        "control": "Vehicle",
+        "U": 36.0,
+        "p_raw": 0.0021645021645021645,
+        "p_adj_bh": 0.002886002886002886,
+        "stars": "**"
+      },
+      {
+        "treatment": "Compound_C_1.0uM",
+        "control": "Vehicle",
+        "U": 22.5,
+        "p_raw": 0.5211099829589063,
+        "p_adj_bh": 0.5211099829589063,
+        "stars": "ns"
+      }
+    ],
+    "descriptives": [
+      {
+        "group": "Vehicle",
+        "n": 6,
+        "mean": 0.0,
+        "sd": 0.27834756450643916,
+        "sem": 0.11363491736453363,
+        "median": -0.04533333333333367,
+        "iqr": 0.12099999999999866
+      },
+      {
+        "group": "Compound_A_0.1uM",
+        "n": 6,
+        "mean": 2.5246666666666666,
+        "sd": 0.2343013017462772,
+        "sem": 0.09565310589137539,
+        "median": 2.4851666666666663,
+        "iqr": 0.1637499999999994
+      },
+      {
+        "group": "Compound_A_1.0uM",
+        "n": 6,
+        "mean": 3.7865000000000006,
+        "sd": 0.11385195064936983,
+        "sem": 0.046479864218581336,
+        "median": 3.8246666666666673,
+        "iqr": 0.12099999999999778
+      },
+      {
+        "group": "Compound_B_1.0uM",
+        "n": 6,
+        "mean": 1.4293333333333347,
+        "sd": 0.35958332367709556,
+        "sem": 0.14679927717048818,
+        "median": 1.4041666666666668,
+        "iqr": 0.36100000000000065
+      },
+      {
+        "group": "Compound_C_1.0uM",
+        "n": 6,
+        "mean": 0.18933333333333321,
+        "sd": 0.40682891572092766,
+        "sem": 0.16608720935433574,
+        "median": 0.3211666666666666,
+        "iqr": 0.4864999999999977
+      }
+    ]
+  },
+  "qpcr_stats_fold_change": {
+    "value_col": "fold_change",
+    "recommended_test": "One-way ANOVA + Dunnett/Tukey",
+    "assumptions": {
+      "shapiro_wilk": {
+        "Vehicle": {
+          "W": 0.8148330362477663,
+          "p_value": 0.07957541776505439
+        },
+        "Compound_A_0.1uM": {
+          "W": 0.8907280196287268,
+          "p_value": 0.32201990840650313
+        },
+        "Compound_A_1.0uM": {
+          "W": 0.9243206356912864,
+          "p_value": 0.5370096525582394
+        },
+        "Compound_B_1.0uM": {
+          "W": 0.9188472336832857,
+          "p_value": 0.4970973244421065
+        },
+        "Compound_C_1.0uM": {
+          "W": 0.9488783301468936,
+          "p_value": 0.7311890649752737
+        }
+      },
+      "all_normal_alpha_0.05": true,
+      "levene_stat": 1.563063431784435,
+      "levene_p": 0.21497643482822182,
+      "equal_variance_alpha_0.05": true
+    },
+    "anova": {
+      "F": 306.22247451251997,
+      "p_value": 7.683662668100907e-21
+    },
+    "dunnett_vs_control": [
+      {
+        "treatment": "Compound_A_0.1uM",
+        "control": "Vehicle",
+        "statistic": 11.126221011064212,
+        "p_value": 1.5840662115351734e-12,
+        "stars": "****"
+      },
+      {
+        "treatment": "Compound_A_1.0uM",
+        "control": "Vehicle",
+        "statistic": 29.687571334495097,
+        "p_value": 0.0,
+        "stars": "****"
+      },
+      {
+        "treatment": "Compound_B_1.0uM",
+        "control": "Vehicle",
+        "statistic": 4.05200953608862,
+        "p_value": 0.0015658130198049625,
+        "stars": "**"
+      },
+      {
+        "treatment": "Compound_C_1.0uM",
+        "control": "Vehicle",
+        "statistic": 0.3699921407587503,
+        "p_value": 0.9875487624348681,
+        "stars": "ns"
+      }
+    ],
+    "tukey_hsd": [
+      {
+        "group1": "Vehicle",
+        "group2": "Compound_A_0.1uM",
+        "mean_diff": -4.8038038257514755,
+        "p_value": 3.4486802302780006e-10,
+        "stars": "****"
+      },
+      {
+        "group1": "Vehicle",
+        "group2": "Compound_A_1.0uM",
+        "mean_diff": -12.817763426782458,
+        "p_value": 8.43769498715119e-15,
+        "stars": "****"
+      },
+      {
+        "group1": "Vehicle",
+        "group2": "Compound_B_1.0uM",
+        "mean_diff": -1.7494762050913242,
+        "p_value": 0.003626574122232662,
+        "stars": "**"
+      },
+      {
+        "group1": "Vehicle",
+        "group2": "Compound_C_1.0uM",
+        "mean_diff": -0.15974603232376916,
+        "p_value": 0.995739351301585,
+        "stars": "ns"
+      },
+      {
+        "group1": "Compound_A_0.1uM",
+        "group2": "Compound_A_1.0uM",
+        "mean_diff": -8.013959601030981,
+        "p_value": 1.2101430968414206e-14,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_A_0.1uM",
+        "group2": "Compound_B_1.0uM",
+        "mean_diff": 3.0543276206601515,
+        "p_value": 1.9282672557574543e-06,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_A_0.1uM",
+        "group2": "Compound_C_1.0uM",
+        "mean_diff": 4.644057793427707,
+        "p_value": 6.969490540242873e-10,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_A_1.0uM",
+        "group2": "Compound_B_1.0uM",
+        "mean_diff": 11.068287221691133,
+        "p_value": 8.43769498715119e-15,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_A_1.0uM",
+        "group2": "Compound_C_1.0uM",
+        "mean_diff": 12.658017394458687,
+        "p_value": 8.43769498715119e-15,
+        "stars": "****"
+      },
+      {
+        "group1": "Compound_B_1.0uM",
+        "group2": "Compound_C_1.0uM",
+        "mean_diff": 1.589730172767555,
+        "p_value": 0.00897863489499795,
+        "stars": "**"
+      }
+    ],
+    "kruskal_wallis": {
+      "H": 26.570427236315087,
+      "p_value": 2.4276818635062007e-05
+    },
+    "mann_whitney_vs_control_bh": [
+      {
+        "treatment": "Compound_A_0.1uM",
+        "control": "Vehicle",
+        "U": 36.0,
+        "p_raw": 0.0021645021645021645,
+        "p_adj_bh": 0.002886002886002886,
+        "stars": "**"
+      },
+      {
+        "treatment": "Compound_A_1.0uM",
+        "control": "Vehicle",
+        "U": 36.0,
+        "p_raw": 0.0021645021645021645,
+        "p_adj_bh": 0.002886002886002886,
+        "stars": "**"
+      },
+      {
+        "treatment": "Compound_B_1.0uM",
+        "control": "Vehicle",
+        "U": 36.0,
+        "p_raw": 0.0021645021645021645,
+        "p_adj_bh": 0.002886002886002886,
+        "stars": "**"
+      },
+      {
+        "treatment": "Compound_C_1.0uM",
+        "control": "Vehicle",
+        "U": 22.5,
+        "p_raw": 0.5211099829589063,
+        "p_adj_bh": 0.5211099829589063,
+        "stars": "ns"
+      }
+    ],
+    "descriptives": [
+      {
+        "group": "Vehicle",
+        "n": 6,
+        "mean": 1.0165605825506254,
+        "sd": 0.2143021347558445,
+        "sem": 0.08748848015682993,
+        "median": 0.969065947502773,
+        "iqr": 0.08103767499709336
+      },
+      {
+        "group": "Compound_A_0.1uM",
+        "n": 6,
+        "mean": 5.820364408302101,
+        "sd": 1.0005407216243336,
+        "sem": 0.40846903914261407,
+        "median": 5.602768848340006,
+        "iqr": 0.6412658013255328
+      },
+      {
+        "group": "Compound_A_1.0uM",
+        "n": 6,
+        "mean": 13.834324009333082,
+        "sd": 1.0642952440590008,
+        "sem": 0.43449671393590694,
+        "median": 14.169150001409774,
+        "iqr": 1.1534046167490963
+      },
+      {
+        "group": "Compound_B_1.0uM",
+        "n": 6,
+        "mean": 2.7660367876419496,
+        "sd": 0.7244239510795066,
+        "sem": 0.29574483959928577,
+        "median": 2.646651158174528,
+        "iqr": 0.6552702212838031
+      },
+      {
+        "group": "Compound_C_1.0uM",
+        "n": 6,
+        "mean": 1.1763066148743946,
+        "sd": 0.302765220304684,
+        "sem": 0.12360338360130212,
+        "median": 1.250811346307888,
+        "iqr": 0.38501578240430345
+      }
+    ]
+  }
+}

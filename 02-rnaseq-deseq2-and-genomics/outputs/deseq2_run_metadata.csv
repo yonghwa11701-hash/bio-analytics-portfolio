@@ -1,0 +1,2 @@
+"n_samples","n_genes_raw","n_genes_tested","n_padj_lt_0_05","n_up_lfc1","n_down_lfc1","pc1_var_pct","pc2_var_pct"
+8,63677,16596,4099,511,489,47.5,23.8

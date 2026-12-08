@@ -1,0 +1,11 @@
+{
+  "n_fovs": 6,
+  "total_cells_quantified": 298,
+  "mean_count_accuracy_pct": 96.13,
+  "control_ki67_mean_pct": 71.24,
+  "control_ki67_sd_pct": 0.86,
+  "treated_ki67_mean_pct": 26.95,
+  "treated_ki67_sd_pct": 8.45,
+  "welch_t": 9.028,
+  "welch_p_value": 0.01128739467071074
+}

@@ -1,0 +1,7 @@
+condition,fov_id,true_n_cells,detected_n_cells,count_accuracy_pct,true_ki67_pct,measured_ki67_pct,mean_nuclear_area_px,mean_circularity
+DMSO_Control,FOV_1,56,54,96.4,71.43,72.22,266.6,0.972
+DMSO_Control,FOV_2,52,51,98.1,71.15,70.59,264.2,0.983
+DMSO_Control,FOV_3,58,55,94.8,70.69,70.91,277.4,0.967
+Compound_A_1uM,FOV_1,48,44,91.7,33.33,36.36,279.3,0.96
+Compound_A_1uM,FOV_2,50,49,98.0,24.0,24.49,263.6,0.973
+Compound_A_1uM,FOV_3,46,45,97.8,19.57,20.0,268.2,0.976

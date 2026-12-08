@@ -1,0 +1,121 @@
+{
+  "plasmid": {
+    "name": "pBioPort-EGFP",
+    "length_bp": 4854,
+    "gc_pct": 51.3,
+    "n_orfs_ge_150aa": 4,
+    "orfs": [
+      {
+        "strand": "+",
+        "frame": 2,
+        "start_bp": 1033,
+        "end_bp": 2092,
+        "length_bp": 1059,
+        "length_aa": 352,
+        "protein_prefix": "MPVPTASVAILL..."
+      },
+      {
+        "strand": "-",
+        "frame": 1,
+        "start_bp": 3096,
+        "end_bp": 4008,
+        "length_bp": 912,
+        "length_aa": 303,
+        "protein_prefix": "MEDVDLRLTSFS..."
+      },
+      {
+        "strand": "+",
+        "frame": 1,
+        "start_bp": 3111,
+        "end_bp": 3993,
+        "length_bp": 882,
+        "length_aa": 293,
+        "protein_prefix": "MKTMSGRMVDWE..."
+      },
+      {
+        "strand": "-",
+        "frame": 3,
+        "start_bp": 1309,
+        "end_bp": 1939,
+        "length_bp": 630,
+        "length_aa": 209,
+        "protein_prefix": "MGALVPLSICCG..."
+      }
+    ],
+    "restriction_sites": {
+      "EcoRI": [
+        821
+      ],
+      "BamHI": [
+        1367
+      ],
+      "HindIII": [
+        2359
+      ],
+      "NotI": [
+        3126
+      ],
+      "XhoI": [
+        2093
+      ],
+      "SalI": [
+        3994
+      ]
+    },
+    "virtual_digests_bp": {
+      "Uncut": [
+        4854
+      ],
+      "EcoRI": [
+        4854
+      ],
+      "BamHI + XhoI": [
+        4128,
+        726
+      ],
+      "EcoRI + HindIII": [
+        3316,
+        1538
+      ],
+      "BamHI + NotI": [
+        3095,
+        1759
+      ]
+    },
+    "primers": [
+      {
+        "name": "EGFP_Fwd",
+        "sequence": "ATGTCCGTGGCCATGTATCAT",
+        "length_bp": 21,
+        "gc_pct": 47.6,
+        "tm_C": 47.3
+      },
+      {
+        "name": "EGFP_Rev",
+        "sequence": "TTAAACGGCGTCGCGCCACAG",
+        "length_bp": 21,
+        "gc_pct": 61.9,
+        "tm_C": 53.1
+      }
+    ]
+  },
+  "sanger_local_alignment": {
+    "score": 230,
+    "identity_pct": 97.5,
+    "aligned_length": 120,
+    "query_start": 5,
+    "query_end": 123,
+    "subject_start": 46,
+    "subject_end": 165,
+    "aligned_query": "GCCGGCGACTACTACTTTTCCCAATCTAATCGCTTCCAAGGCGCAAAATGTG-GCGCAATATGTTCCCTTGGAACCTGCACATTGCCCAGTCTCTGCACTCTGTGTCTAAAATGTATATG",
+    "midline": "||||||||||||||||||||||||||||.||||||||||||||||||||||| |||||||||||||||||||||.|||||||||||||||||||||||||||||||||||||||||||||",
+    "aligned_subject": "GCCGGCGACTACTACTTTTCCCAATCTATTCGCTTCCAAGGCGCAAAATGTGTGCGCAATATGTTCCCTTGGAATCTGCACATTGCCCAGTCTCTGCACTCTGTGTCTAAAATGTATATG"
+  },
+  "phylogeny": {
+    "n_taxa": 7,
+    "alignment_bp": 600,
+    "newick": "(Danio_rerio:0.20230,(Gallus_gallus:0.14965,((Macaca_mulatta:0.02947,(Homo_sapiens:0.01967,Pan_troglodytes:0.01967):0.00980):0.06057,(Mus_musculus:0.03674,Rattus_norvegicus:0.03674):0.05330):0.05961):0.05265);",
+    "human_vs_chimp_jc": 0.03935,
+    "human_vs_zebrafish_jc": 0.3915
+  }
+}

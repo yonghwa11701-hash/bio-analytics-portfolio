@@ -1,0 +1,51 @@
+{
+  "dataset": "airway (Himes et al. 2014, PLOS ONE; Bioconductor)",
+  "design": "~ cell + dex (trt vs untrt)",
+  "metadata": {
+    "n_samples": 8.0,
+    "n_genes_raw": 63677.0,
+    "n_genes_tested": 16596.0,
+    "n_padj_lt_0_05": 4099.0,
+    "n_up_lfc1": 511.0,
+    "n_down_lfc1": 489.0,
+    "pc1_var_pct": 47.5,
+    "pc2_var_pct": 23.8
+  },
+  "top5_degs": [
+    {
+      "ensembl_id": "ENSG00000152583",
+      "gene_symbol": "SPARCL1",
+      "baseMean": 998.337855826788,
+      "log2FoldChange": 4.57225331234792,
+      "padj": 3.57934487877273e-132
+    },
+    {
+      "ensembl_id": "ENSG00000165995",
+      "gene_symbol": "CACNB2",
+      "baseMean": 495.74390646324,
+      "log2FoldChange": 3.2884837285062,
+      "padj": 8.60267513805544e-132
+    },
+    {
+      "ensembl_id": "ENSG00000120129",
+      "gene_symbol": "DUSP1",
+      "baseMean": 3412.96636722969,
+      "log2FoldChange": 2.94519716211335,
+      "padj": 1.21922716436059e-124
+    },
+    {
+      "ensembl_id": "ENSG00000101347",
+      "gene_symbol": "SAMHD1",
+      "baseMean": 12718.3059992293,
+      "log2FoldChange": 3.76436409185051,
+      "padj": 1.88307311109622e-124
+    },
+    {
+      "ensembl_id": "ENSG00000189221",
+      "gene_symbol": "MAOA",
+      "baseMean": 2344.07926169212,
+      "log2FoldChange": 3.35103945561859,
+      "padj": 2.56643343028081e-119
+    }
+  ]
+}
