@@ -89,25 +89,43 @@ def segment_nuclei_watershed(
     dapi_img: np.ndarray,
     min_area_px: int = 80,
     min_distance: int = 12,
+    min_snr: float = 4.0,
 ) -> np.ndarray:
-    """Background-subtract, Otsu-threshold, and watershed-split DAPI nuclei."""
+    """Background-subtract, SNR-gated Otsu threshold, border-clear, and watershed-split DAPI nuclei."""
     img = dapi_img.astype(np.float64)
-    img = (img - img.min()) / max(img.max() - img.min(), 1e-9)
+    img_range = float(img.max() - img.min())
+    if img_range <= 1e-9:
+        return np.zeros(img.shape, dtype=np.int32)
+    img = (img - img.min()) / img_range
 
     smooth = ndi.gaussian_filter(img, sigma=1.2)
     bg = ndi.gaussian_filter(img, sigma=32.0)
-    corrected = np.clip(smooth - bg, 0.0, None)
+    diff = smooth - bg
+    corrected = np.clip(diff, 0.0, None)
+    if float(corrected.max()) <= 1e-6:
+        return np.zeros(img.shape, dtype=np.int32)
 
-    thresh = filters.threshold_otsu(corrected)
+    # Compute robust background noise (median & MAD) on UNCLIPPED diff so lower-half clipping cannot collapse MAD to 0
+    med = float(np.median(diff))
+    mad = float(np.median(np.abs(diff - med))) * 1.4826
+    snr_floor = max(med, 0.0) + min_snr * max(mad, 1e-4)
+    if float(np.percentile(corrected, 99.5)) < snr_floor:
+        return np.zeros(img.shape, dtype=np.int32)
+
+    thresh = max(float(filters.threshold_otsu(corrected)), snr_floor)
     binary = corrected > thresh
     binary = ndi.binary_fill_holes(binary)
     binary = morphology.remove_small_objects(binary, max_size=min_area_px - 1)
+    if not np.any(binary):
+        return np.zeros(img.shape, dtype=np.int32)
 
     distance = ndi.distance_transform_edt(binary)
     distance_smooth = ndi.gaussian_filter(distance, sigma=1.5)
     coords = feature.peak_local_max(
         distance_smooth, min_distance=min_distance, labels=binary.astype(np.int32)
     )
+    if len(coords) == 0:
+        return np.zeros(img.shape, dtype=np.int32)
 
     markers = np.zeros(binary.shape, dtype=np.int32)
     for idx, (r, c) in enumerate(coords, start=1):
@@ -117,8 +135,23 @@ def segment_nuclei_watershed(
     labels = segmentation.watershed(-distance_smooth, markers, mask=binary)
     labels = segmentation.clear_border(labels)
     labels = morphology.remove_small_objects(labels, max_size=min_area_px - 1)
+    if not np.any(labels):
+        return np.zeros(img.shape, dtype=np.int32)
     labels, _, _ = segmentation.relabel_sequential(labels)
     return labels
+
+
+_CELL_FEATURE_COLUMNS = [
+    "cell_id",
+    "centroid_y",
+    "centroid_x",
+    "area_px",
+    "circularity",
+    "eccentricity",
+    "dapi_mean",
+    "ki67_mean",
+    "ki67_positive",
+]
 
 
 def quantify_cells(
@@ -128,9 +161,16 @@ def quantify_cells(
     ki67_z_thresh: float = 4.0,
 ) -> pd.DataFrame:
     """Extract QuPath-style single-cell morphology and Ki-67 marker positivity features."""
+    if not np.any(labels > 0):
+        return pd.DataFrame(columns=_CELL_FEATURE_COLUMNS)
+
     bg_mask = labels == 0
-    ki67_bg_median = float(np.median(ki67_img[bg_mask]))
-    ki67_bg_mad = float(np.median(np.abs(ki67_img[bg_mask] - ki67_bg_median))) * 1.4826
+    if np.any(bg_mask):
+        ki67_bg_median = float(np.median(ki67_img[bg_mask]))
+        ki67_bg_mad = float(np.median(np.abs(ki67_img[bg_mask] - ki67_bg_median))) * 1.4826
+    else:
+        ki67_bg_median = float(np.median(ki67_img))
+        ki67_bg_mad = 1.0
     pos_cutoff = ki67_bg_median + ki67_z_thresh * max(ki67_bg_mad, 1.0)
 
     dapi_props = measure.regionprops(labels, intensity_image=dapi_img)
@@ -155,4 +195,4 @@ def quantify_cells(
                 "ki67_positive": bool(ki67_mean > pos_cutoff),
             }
         )
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=_CELL_FEATURE_COLUMNS)

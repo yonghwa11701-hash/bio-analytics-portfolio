@@ -1,121 +1,130 @@
 {
   "plasmid": {
-    "name": "pBioPort-EGFP",
-    "length_bp": 4854,
-    "gc_pct": 51.3,
-    "n_orfs_ge_150aa": 4,
+    "name": "pEGFP-N1",
+    "accession": "GenBank U55762.1",
+    "length_bp": 4733,
+    "gc_pct": 53.48,
+    "n_orfs_ge_150aa": 3,
     "orfs": [
       {
         "strand": "+",
-        "frame": 2,
-        "start_bp": 1033,
-        "end_bp": 2092,
-        "length_bp": 1059,
-        "length_aa": 352,
-        "protein_prefix": "MPVPTASVAILL..."
-      },
-      {
-        "strand": "-",
         "frame": 1,
-        "start_bp": 3096,
-        "end_bp": 4008,
-        "length_bp": 912,
-        "length_aa": 303,
-        "protein_prefix": "MEDVDLRLTSFS..."
+        "start_bp": 2628,
+        "end_bp": 3423,
+        "length_bp": 795,
+        "length_aa": 264,
+        "protein_prefix": "MIEQDGLHAGSP..."
       },
       {
         "strand": "+",
         "frame": 1,
-        "start_bp": 3111,
-        "end_bp": 3993,
-        "length_bp": 882,
-        "length_aa": 293,
-        "protein_prefix": "MKTMSGRMVDWE..."
+        "start_bp": 678,
+        "end_bp": 1398,
+        "length_bp": 720,
+        "length_aa": 239,
+        "protein_prefix": "MVSKGEELFTGV..."
       },
       {
         "strand": "-",
         "frame": 3,
-        "start_bp": 1309,
-        "end_bp": 1939,
-        "length_bp": 630,
-        "length_aa": 209,
-        "protein_prefix": "MGALVPLSICCG..."
+        "start_bp": 2937,
+        "end_bp": 3474,
+        "length_bp": 537,
+        "length_aa": 178,
+        "protein_prefix": "MAGWASLGRSFR..."
       }
     ],
     "restriction_sites": {
       "EcoRI": [
-        821
+        629
       ],
       "BamHI": [
-        1367
+        660
       ],
       "HindIII": [
-        2359
+        622
       ],
       "NotI": [
-        3126
+        1401
       ],
       "XhoI": [
-        2093
+        613
       ],
       "SalI": [
-        3994
+        639
+      ],
+      "KpnI": [
+        649
+      ],
+      "NcoI": [
+        360,
+        677,
+        2486,
+        3189
+      ],
+      "SacI": [
+        620
       ]
     },
     "virtual_digests_bp": {
       "Uncut": [
-        4854
+        4733
       ],
       "EcoRI": [
-        4854
-      ],
-      "BamHI + XhoI": [
-        4128,
-        726
-      ],
-      "EcoRI + HindIII": [
-        3316,
-        1538
+        4733
       ],
       "BamHI + NotI": [
-        3095,
-        1759
+        3992,
+        741
+      ],
+      "EcoRI + NotI": [
+        3961,
+        772
+      ],
+      "NcoI (4-cut)": [
+        1904,
+        1809,
+        703,
+        317
       ]
     },
     "primers": [
       {
         "name": "EGFP_Fwd",
-        "sequence": "ATGTCCGTGGCCATGTATCAT",
-        "length_bp": 21,
-        "gc_pct": 47.6,
-        "tm_C": 47.3
-      },
-      {
-        "name": "EGFP_Rev",
-        "sequence": "TTAAACGGCGTCGCGCCACAG",
+        "sequence": "ATGGTGAGCAAGGGCGAGGAG",
         "length_bp": 21,
         "gc_pct": 61.9,
         "tm_C": 53.1
+      },
+      {
+        "name": "EGFP_Rev",
+        "sequence": "TTACTTGTACAGCTCGTCCAT",
+        "length_bp": 21,
+        "gc_pct": 42.9,
+        "tm_C": 45.3
       }
     ]
   },
   "sanger_local_alignment": {
-    "score": 230,
-    "identity_pct": 97.5,
-    "aligned_length": 120,
+    "score": 231,
+    "identity_pct": 96.72,
+    "aligned_length": 122,
     "query_start": 5,
-    "query_end": 123,
+    "query_end": 125,
     "subject_start": 46,
-    "subject_end": 165,
-    "aligned_query": "GCCGGCGACTACTACTTTTCCCAATCTAATCGCTTCCAAGGCGCAAAATGTG-GCGCAATATGTTCCCTTGGAACCTGCACATTGCCCAGTCTCTGCACTCTGTGTCTAAAATGTATATG",
-    "midline": "||||||||||||||||||||||||||||.||||||||||||||||||||||| |||||||||||||||||||||.|||||||||||||||||||||||||||||||||||||||||||||",
-    "aligned_subject": "GCCGGCGACTACTACTTTTCCCAATCTATTCGCTTCCAAGGCGCAAAATGTGTGCGCAATATGTTCCCTTGGAATCTGCACATTGCCCAGTCTCTGCACTCTGTGTCTAAAATGTATATG"
+    "subject_end": 167,
+    "aligned_query": "CTGGTCGAGCTGGACGGCGACGTAAACGACCACAAGTTCAGCGTGTCCGGCG-GGGCGAGGGCGATGCCACCTATGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCTT",
+    "midline": "||||||||||||||||||||||||||||.||||||||||||||||||||||| |||||||||||||||||||||.|||||||||||||||||||||||||||||||||||||||||||||.|",
+    "aligned_subject": "CTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGT"
   },
   "phylogeny": {
+    "source": "NCBI RefSeq mitochondrial MT-CYB CDS (NC_012920.1, NC_001643.1, NC_005943.1, NC_005089.1, NC_001665.2, NC_001323.1, NC_002333.2)",
     "n_taxa": 7,
-    "alignment_bp": 600,
-    "newick": "(Danio_rerio:0.20230,(Gallus_gallus:0.14965,((Macaca_mulatta:0.02947,(Homo_sapiens:0.01967,Pan_troglodytes:0.01967):0.00980):0.06057,(Mus_musculus:0.03674,Rattus_norvegicus:0.03674):0.05330):0.05961):0.05265);",
-    "human_vs_chimp_jc": 0.03935,
-    "human_vs_zebrafish_jc": 0.3915
+    "alignment_bp": 1137,
+    "newick": "(Danio_rerio:0.19473,(Gallus_gallus:0.16740,((Mus_musculus:0.09003,Rattus_norvegicus:0.09003):0.06841,(Macaca_mulatta:0.11880,(Homo_sapiens:0.06255,Pan_troglodytes:0.06255):0.05626):0.03964):0.00897):0.02732);",
+    "human_vs_chimp_jc": 0.12509,
+    "human_vs_mouse_jc": 0.30774,
+    "human_vs_chicken_jc": 0.33062,
+    "human_vs_zebrafish_jc": 0.39777
   }
 }

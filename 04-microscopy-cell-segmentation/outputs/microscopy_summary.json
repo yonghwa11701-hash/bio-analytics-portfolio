@@ -1,11 +1,31 @@
 {
-  "n_fovs": 6,
-  "total_cells_quantified": 298,
-  "mean_count_accuracy_pct": 96.13,
-  "control_ki67_mean_pct": 71.24,
-  "control_ki67_sd_pct": 0.86,
-  "treated_ki67_mean_pct": 26.95,
-  "treated_ki67_sd_pct": 8.45,
-  "welch_t": 9.028,
-  "welch_p_value": 0.01128739467071074
+  "real_benchmarks": {
+    "human_mitosis_moffat2006": {
+      "source": "Moffat et al. (2006) Cell 124(6):1283-1298 (CC-0, mitosis.tif)",
+      "segmented_nuclei": 270,
+      "mitotic_condensed_count": 19,
+      "mitotic_index_pct": 7.04,
+      "median_area_px": 77.5,
+      "mean_circularity": 0.969
+    },
+    "ihc_colon_ruifrok2001": {
+      "source": "Ruifrok & Johnston (2001) Anal. Quant. Cytol. Histol. 23:291-299 (scikit-image IHC)",
+      "segmented_nuclei": 146,
+      "dab_positive_count": 0,
+      "dab_positive_pct": 0.0,
+      "median_area_px": 71.0
+    }
+  },
+  "synthetic_validation": {
+    "n_fovs": 6,
+    "total_cells_quantified": 298,
+    "mean_count_accuracy_pct": 96.13,
+    "ki67_mae_percentage_points": 0.92,
+    "control_ki67_mean_pct": 71.24,
+    "control_ki67_sd_pct": 0.86,
+    "treated_ki67_mean_pct": 26.95,
+    "treated_ki67_sd_pct": 8.45,
+    "welch_t": 9.028,
+    "welch_p_value": 0.01128739467071074
+  }
 }

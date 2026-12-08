@@ -140,22 +140,37 @@ def find_orfs(seq: str, min_aa: int = 80) -> list[dict[str, Any]]:
 
 
 def find_restriction_sites(seq: str, enzymes: dict[str, tuple[str, int]] | None = None) -> dict[str, list[int]]:
-    """Return 0-based cut positions for each restriction enzyme on a circular DNA sequence."""
+    """Return 0-based cut positions on a circular DNA sequence (scans both strands for non-palindromic sites)."""
     enzymes = enzymes or RESTRICTION_ENZYMES
     s = seq.upper()
     n = len(s)
-    # Double prefix to catch sites spanning the circular origin
-    extended = s + s[:15]
+    if n == 0:
+        return {name: [] for name in enzymes}
+    max_site = max(len(site) for site, _ in enzymes.values())
+    # Wrap prefix to catch sites spanning the circular origin
+    extended = s + s[: max_site - 1]
     hits: dict[str, list[int]] = {}
     for name, (site, offset) in enzymes.items():
+        site_u = site.upper()
         positions: list[int] = []
+        # Plus strand scan
         start = 0
         while True:
-            idx = extended.find(site, start)
+            idx = extended.find(site_u, start)
             if idx == -1 or idx >= n:
                 break
             positions.append((idx + offset) % n)
             start = idx + 1
+        # Minus strand scan for asymmetric / Type IIS enzymes (e.g., BsaI)
+        rc_site = reverse_complement(site_u)
+        if rc_site != site_u:
+            start = 0
+            while True:
+                idx = extended.find(rc_site, start)
+                if idx == -1 or idx >= n:
+                    break
+                positions.append((idx + len(site_u) - offset) % n)
+                start = idx + 1
         hits[name] = sorted(set(positions))
     return hits
 
@@ -226,6 +241,20 @@ def smith_waterman(
                 best_score = int(val)
                 best_pos = (i, j)
 
+    if best_score == 0:
+        return LocalAlignment(
+            score=0,
+            identity_pct=0.0,
+            aligned_length=0,
+            query_start=0,
+            query_end=0,
+            subject_start=0,
+            subject_end=0,
+            aligned_query="",
+            midline="",
+            aligned_subject="",
+        )
+
     i, j = best_pos
     q_end, s_end = i, j
     aq: list[str] = []
@@ -275,12 +304,16 @@ def smith_waterman(
 
 
 def jukes_cantor_distance(seq1: str, seq2: str) -> float:
-    """Compute Jukes-Cantor (1969) corrected evolutionary nucleotide distance between aligned sequences."""
+    """Compute Jukes-Cantor (1969) corrected evolutionary nucleotide distance between equal-length aligned sequences."""
     s1, s2 = seq1.upper(), seq2.upper()
+    if len(s1) != len(s2):
+        raise ValueError(f"Aligned sequences must have equal length ({len(s1)} != {len(s2)}).")
     valid = [(a, b) for a, b in zip(s1, s2) if a in "ACGT" and b in "ACGT"]
     if not valid:
         return 0.0
     p = sum(1 for a, b in valid if a != b) / len(valid)
+    if p == 0.0:
+        return 0.0
     p = min(p, 0.749)
     return float(-0.75 * math.log(1.0 - (4.0 / 3.0) * p))
 
@@ -293,7 +326,7 @@ class TreeNode:
 
     def to_newick(self, is_root: bool = True) -> str:
         if not self.children:
-            return f"{self.name}:{self.length:.5f}"
+            return f"{self.name}:{self.length:.5f};" if is_root else f"{self.name}:{self.length:.5f}"
         inner = ",".join(c.to_newick(is_root=False) for c in self.children)
         if is_root:
             return f"({inner});"
@@ -301,8 +334,15 @@ class TreeNode:
 
 
 def upgma_tree(labels: list[str], dist_matrix: np.ndarray) -> TreeNode:
-    """Build a rooted ultrametric phylogenetic tree (UPGMA) from a symmetric distance matrix."""
+    """Build a rooted ultrametric phylogenetic tree (UPGMA) from a symmetric non-negative distance matrix."""
     n = len(labels)
+    if n == 0:
+        raise ValueError("Cannot build a phylogenetic tree with 0 taxa.")
+    dm = np.asarray(dist_matrix, dtype=float)
+    if dm.shape != (n, n):
+        raise ValueError(f"Distance matrix shape {dm.shape} does not match {n} taxa.")
+    if np.any(dm < 0) or not np.allclose(dm, dm.T, atol=1e-9):
+        raise ValueError("Distance matrix must be symmetric and non-negative.")
     clusters: dict[int, tuple[TreeNode, int, float]] = {
         i: (TreeNode(name=labels[i]), 1, 0.0) for i in range(n)
     }

@@ -39,14 +39,16 @@ for (i = 0; i < list.length; i++) {
         roiManager("Reset");
         run("Analyze Particles...", "size=80-Infinity circularity=0.35-1.00 exclude add");
 
-        // 4. Measure Ki-67 intensity inside every nuclear ROI
+        // 4. Measure Ki-67 intensity inside every nuclear ROI (guard empty FOVs)
         selectWindow(ki67Title);
         run("Clear Results");
-        roiManager("Measure");
-        saveAs("Results", outputDir + baseName + "_Ki67_nuclei.csv");
-
-        // Save ROI overlay for visual QC
-        roiManager("Save", outputDir + baseName + "_ROIs.zip");
+        if (roiManager("count") > 0) {
+            roiManager("Measure");
+            saveAs("Results", outputDir + baseName + "_Ki67_nuclei.csv");
+            roiManager("Save", outputDir + baseName + "_ROIs.zip");
+        } else {
+            File.saveString("Area,Mean,StdDev,Min,Max,Perim.,Circ.,AR,Round,Solidity\n", outputDir + baseName + "_Ki67_nuclei.csv");
+        }
 
         run("Close All");
     }

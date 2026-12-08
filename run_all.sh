@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
+export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/bio-analytics-mpl-cache}"
 PYTHON=".venv/bin/python"
 
 echo "=== [1/5] Project 1: Wet-Lab Assay Statistics, Dose-Response & Prism Plots (Python + R + Excel) ==="

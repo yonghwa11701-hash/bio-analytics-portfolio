@@ -7,7 +7,10 @@ suppressPackageStartupMessages({
   library(RColorBrewer)
 })
 
-base_dir <- "01-assay-stats-and-prism-plots"
+args_all <- commandArgs(trailingOnly = FALSE)
+file_arg <- grep("^--file=", args_all, value = TRUE)
+script_dir <- if (length(file_arg) > 0) dirname(normalizePath(sub("^--file=", "", file_arg[1]))) else file.path(getwd(), "01-assay-stats-and-prism-plots", "r_scripts")
+base_dir <- normalizePath(file.path(script_dir, ".."))
 qpcr <- read.csv(file.path(base_dir, "data", "qpcr_expression.csv"), stringsAsFactors = FALSE)
 dr   <- read.csv(file.path(base_dir, "data", "dose_response.csv"), stringsAsFactors = FALSE)
 out_dir <- file.path(base_dir, "outputs")

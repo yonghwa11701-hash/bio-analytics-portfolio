@@ -9,7 +9,10 @@ suppressPackageStartupMessages({
   library(RColorBrewer)
 })
 
-out_dir <- file.path("02-rnaseq-deseq2-and-genomics", "outputs")
+args_all <- commandArgs(trailingOnly = FALSE)
+file_arg <- grep("^--file=", args_all, value = TRUE)
+script_dir <- if (length(file_arg) > 0) dirname(normalizePath(sub("^--file=", "", file_arg[1]))) else file.path(getwd(), "02-rnaseq-deseq2-and-genomics")
+out_dir <- file.path(script_dir, "outputs")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # Load real airway SummarizedExperiment (4 paired cell lines x 2 conditions: untrt vs trt)

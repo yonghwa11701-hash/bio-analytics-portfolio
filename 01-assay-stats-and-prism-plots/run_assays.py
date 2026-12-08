@@ -219,11 +219,114 @@ def plot_qpcr_prism(
     plt.close(fig)
 
 
+def run_real_qpcr_benchmark() -> tuple[pd.DataFrame, dict]:
+    """Analyze real published RT-qPCR data (Livak & Schmittgen 2001 Methods; Ahmed & Kim 2018 PeerJ ct1.csv).
+
+    12 samples: 6 Human Brain (reference) + 6 Human Kidney replicates for c-myc normalized to GAPDH.
+    """
+    raw = pd.read_csv(DATA_DIR / "real_qpcr_ct1_ahmed2018.csv")
+    df = pd.DataFrame(
+        {
+            "sample_id": [f"Brain_R{i}" for i in range(1, 7)] + [f"Kidney_R{i}" for i in range(1, 7)],
+            "tissue": ["Brain"] * 6 + ["Kidney"] * 6,
+            "ct_gapdh": raw["GAPDH"].astype(float),
+            "ct_cmyc": raw["c_myc"].astype(float),
+        }
+    )
+    df = compute_qpcr_ddct(
+        df,
+        target_col="ct_cmyc",
+        ref_col="ct_gapdh",
+        group_col="tissue",
+        control_group="Brain",
+    )
+    from scipy import stats
+
+    b_log2 = df.loc[df["tissue"] == "Brain", "log2_fold_change"].to_numpy()
+    k_log2 = df.loc[df["tissue"] == "Kidney", "log2_fold_change"].to_numpy()
+    t_stat, t_p = stats.ttest_ind(k_log2, b_log2, equal_var=False)
+    u_stat, u_p = stats.mannwhitneyu(k_log2, b_log2, alternative="two-sided")
+    k_fc = df.loc[df["tissue"] == "Kidney", "fold_change"].to_numpy()
+    b_fc = df.loc[df["tissue"] == "Brain", "fold_change"].to_numpy()
+
+    res = {
+        "source": "Livak & Schmittgen (2001) Methods 25:402-408 / Ahmed & Kim (2018) PeerJ 6:e4473 (ct1.csv)",
+        "target_gene": "c-myc",
+        "reference_gene": "GAPDH",
+        "control_group": "Brain",
+        "n_per_group": 6,
+        "brain_mean_fc": round(float(b_fc.mean()), 3),
+        "kidney_mean_fc": round(float(k_fc.mean()), 3),
+        "kidney_sd_fc": round(float(k_fc.std(ddof=1)), 3),
+        "kidney_mean_log2_fc": round(float(k_log2.mean()), 3),
+        "welch_t_log2": round(float(t_stat), 3),
+        "welch_p_log2": float(t_p),
+        "mann_whitney_u": float(u_stat),
+        "mann_whitney_p": float(u_p),
+    }
+    return df, res
+
+
+def plot_real_qpcr(df_real: pd.DataFrame, real_res: dict, out_prefix: Path) -> None:
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "axes.linewidth": 1.2,
+        }
+    )
+    groups = ["Brain", "Kidney"]
+    means = [float(df_real.loc[df_real["tissue"] == g, "fold_change"].mean()) for g in groups]
+    sds = [float(df_real.loc[df_real["tissue"] == g, "fold_change"].std(ddof=1)) for g in groups]
+
+    fig, ax = plt.subplots(figsize=(5.4, 4.6), dpi=300)
+    x = np.arange(2)
+    ax.bar(
+        x,
+        means,
+        yerr=sds,
+        capsize=5,
+        width=0.52,
+        color=["#6c757d", "#2a9d8f"],
+        alpha=0.85,
+        edgecolor="#222222",
+        linewidth=1.1,
+        zorder=2,
+    )
+    rng = np.random.default_rng(42)
+    for idx, g in enumerate(groups):
+        vals = df_real.loc[df_real["tissue"] == g, "fold_change"].to_numpy()
+        ax.scatter(
+            np.full_like(vals, idx, dtype=float) + rng.uniform(-0.1, 0.1, len(vals)),
+            vals,
+            facecolor="white",
+            edgecolor="#111111",
+            linewidth=1.1,
+            s=42,
+            zorder=3,
+        )
+    y_br = max(means[1] + sds[1], df_real["fold_change"].max()) + 0.55
+    ax.plot([0, 0, 1, 1], [y_br - 0.15, y_br, y_br, y_br - 0.15], color="#111111", linewidth=1.2)
+    ax.text(0.5, y_br + 0.12, f"****  (Welch p = {real_res['welch_p_log2']:.2e})", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+    ax.axhline(1.0, color="#666666", linestyle="--", linewidth=0.9, zorder=1)
+    ax.set_xticks(x)
+    ax.set_xticklabels(["Human Brain\n(Reference, n=6)", "Human Kidney\n(n=6)"], fontsize=10)
+    ax.set_ylabel("c-myc Relative Expression (2^-ddCt vs Brain)", fontsize=10, fontweight="bold")
+    ax.set_title("Real RT-qPCR Benchmark (Livak & Schmittgen 2001)", fontsize=11, fontweight="bold")
+    ax.set_ylim(0, y_br + 1.2)
+    fig.tight_layout()
+    fig.savefig(f"{out_prefix}.png", dpi=300)
+    fig.savefig(f"{out_prefix}.svg")
+    plt.close(fig)
+
+
 def export_excel_workbook(
     df_dr: pd.DataFrame,
     fits: list[dict],
     df_qpcr: pd.DataFrame,
     qpcr_stats: dict,
+    df_real_qpcr: pd.DataFrame,
     xlsx_path: Path,
 ) -> None:
     """Create a lab-ready formatted multi-sheet Excel workbook."""
@@ -266,6 +369,9 @@ def export_excel_workbook(
     ws5 = wb.create_sheet("Raw_qPCR_ddCt")
     write_table(ws5, df_qpcr)
 
+    ws6 = wb.create_sheet("Real_qPCR_Livak2001")
+    write_table(ws6, df_real_qpcr)
+
     wb.save(xlsx_path)
 
 
@@ -279,6 +385,9 @@ def main() -> None:
     df_qpcr_raw = generate_qpcr_dataset()
     df_qpcr = compute_qpcr_ddct(df_qpcr_raw)
     df_qpcr.to_csv(DATA_DIR / "qpcr_expression.csv", index=False)
+
+    df_real_qpcr, real_qpcr_res = run_real_qpcr_benchmark()
+    df_real_qpcr.to_csv(OUT_DIR / "real_qpcr_cmyc_results.csv", index=False)
 
     fits = [
         fit_dose_response(
@@ -295,14 +404,16 @@ def main() -> None:
 
     plot_dose_response(df_dr, fits, OUT_DIR / "dose_response_curves")
     plot_qpcr_prism(df_qpcr, qpcr_stats_fc, qpcr_stats_log2, OUT_DIR / "qpcr_prism_plot")
+    plot_real_qpcr(df_real_qpcr, real_qpcr_res, OUT_DIR / "real_qpcr_cmyc_livak2001")
     export_excel_workbook(
-        df_dr, fits, df_qpcr, qpcr_stats_log2, OUT_DIR / "wetlab_assay_workbook.xlsx"
+        df_dr, fits, df_qpcr, qpcr_stats_log2, df_real_qpcr, OUT_DIR / "wetlab_assay_workbook.xlsx"
     )
 
     summary = {
         "dose_response_fits": fits,
         "qpcr_stats_log2_fc": qpcr_stats_log2,
         "qpcr_stats_fold_change": qpcr_stats_fc,
+        "real_qpcr_livak2001": real_qpcr_res,
     }
     (OUT_DIR / "assay_summary.json").write_text(json.dumps(summary, indent=2))
     print(f"[Project 1] Wrote outputs to {OUT_DIR}")

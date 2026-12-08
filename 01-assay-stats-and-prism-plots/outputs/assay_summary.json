@@ -2,35 +2,38 @@
   "dose_response_fits": [
     {
       "compound": "Compound_A (Potent)",
-      "ic50_uM": 0.08161332137733165,
-      "ic50_ci95_low": 0.07491070709998573,
-      "ic50_ci95_high": 0.08891565016666206,
-      "hill_slope": 1.3612167948535263,
-      "bottom_pct": 6.90958619684442,
-      "top_pct": 99.99712363207357,
-      "r_squared": 0.9958833240839263,
+      "status": "ok",
+      "ic50_uM": 0.08161332060568081,
+      "ic50_ci95_low": 0.07491070633943134,
+      "ic50_ci95_high": 0.08891564938801788,
+      "hill_slope": 1.3612168342938957,
+      "bottom_pct": 6.909586464012759,
+      "top_pct": 99.99712345966903,
+      "r_squared": 0.9958833240839285,
       "n_points": 40
     },
     {
       "compound": "Compound_B (Moderate)",
-      "ic50_uM": 0.7842676840625894,
-      "ic50_ci95_low": 0.6746257010333729,
-      "ic50_ci95_high": 0.9117289770056811,
-      "hill_slope": 1.0770678449317759,
-      "bottom_pct": 10.638426238199871,
-      "top_pct": 101.52990660649219,
-      "r_squared": 0.991289926232665,
+      "status": "ok",
+      "ic50_uM": 0.7842676421973097,
+      "ic50_ci95_low": 0.6746256691347687,
+      "ic50_ci95_high": 0.9117289227766618,
+      "hill_slope": 1.0770679037655213,
+      "bottom_pct": 10.638427433836016,
+      "top_pct": 101.52990645134342,
+      "r_squared": 0.9912899262326559,
       "n_points": 40
     },
     {
       "compound": "Compound_C (Weak)",
-      "ic50_uM": 6.2127080318299575,
-      "ic50_ci95_low": 3.9508127022307074,
-      "ic50_ci95_high": 9.769569958852115,
-      "hill_slope": 0.976273432569468,
-      "bottom_pct": 20.44097971809116,
-      "top_pct": 100.18020150044366,
-      "r_squared": 0.979594856403614,
+      "status": "ok",
+      "ic50_uM": 6.212653487051921,
+      "ic50_ci95_low": 3.950801507304224,
+      "ic50_ci95_high": 9.769426097165427,
+      "hill_slope": 0.9762786170378522,
+      "bottom_pct": 20.441253663337047,
+      "top_pct": 100.18018611938784,
+      "r_squared": 0.979594856405141,
       "n_points": 40
     }
   ],
@@ -74,7 +77,7 @@
         "treatment": "Compound_A_0.1uM",
         "control": "Vehicle",
         "statistic": 14.738421308813177,
-        "p_value": 0.0,
+        "p_value": 2.220446049250313e-15,
         "stars": "****"
       },
       {
@@ -88,14 +91,14 @@
         "treatment": "Compound_B_1.0uM",
         "control": "Vehicle",
         "statistic": 8.344118110930943,
-        "p_value": 4.5810880644481244e-09,
+        "p_value": 1.149709361047968e-08,
         "stars": "****"
       },
       {
         "treatment": "Compound_C_1.0uM",
         "control": "Vehicle",
         "statistic": 1.105284302007642,
-        "p_value": 0.6424453891915668,
+        "p_value": 0.6425032776582977,
         "stars": "ns"
       }
     ],
@@ -297,7 +300,7 @@
         "treatment": "Compound_A_0.1uM",
         "control": "Vehicle",
         "statistic": 11.126221011064212,
-        "p_value": 3.646638546683789e-12,
+        "p_value": 1.4097611966690238e-12,
         "stars": "****"
       },
       {
@@ -311,14 +314,14 @@
         "treatment": "Compound_B_1.0uM",
         "control": "Vehicle",
         "statistic": 4.05200953608862,
-        "p_value": 0.0015581020286161706,
+        "p_value": 0.001565604855346514,
         "stars": "**"
       },
       {
         "treatment": "Compound_C_1.0uM",
         "control": "Vehicle",
         "statistic": 0.3699921407587503,
-        "p_value": 0.9875462042941379,
+        "p_value": 0.9875520054382896,
         "stars": "ns"
       }
     ],
@@ -479,5 +482,20 @@
         "iqr": 0.38501578240430345
       }
     ]
+  },
+  "real_qpcr_livak2001": {
+    "source": "Livak & Schmittgen (2001) Methods 25:402-408 / Ahmed & Kim (2018) PeerJ 6:e4473 (ct1.csv)",
+    "target_gene": "c-myc",
+    "reference_gene": "GAPDH",
+    "control_group": "Brain",
+    "n_per_group": 6,
+    "brain_mean_fc": 1.005,
+    "kidney_mean_fc": 5.651,
+    "kidney_sd_fc": 0.446,
+    "kidney_mean_log2_fc": 2.495,
+    "welch_t_log2": 30.561,
+    "welch_p_log2": 3.4666032408103333e-10,
+    "mann_whitney_u": 36.0,
+    "mann_whitney_p": 0.0021645021645021645
   }
 }
