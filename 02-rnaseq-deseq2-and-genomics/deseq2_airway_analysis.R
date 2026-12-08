@@ -31,23 +31,11 @@ res_df <- as.data.frame(res)
 res_df$ensembl_id <- rownames(res_df)
 res_df <- res_df[order(res_df$padj), ]
 
-# Annotate well-known canonical glucocorticoid-response Ensembl IDs in Himes et al. 2014
-known_symbols <- c(
-  "ENSG00000152583" = "SPARCL1",
-  "ENSG00000165995" = "CACNB2",
-  "ENSG00000120129" = "DUSP1",
-  "ENSG00000101347" = "SAMHD1",
-  "ENSG00000189221" = "MAOA",
-  "ENSG00000179094" = "PER1",
-  "ENSG00000109906" = "ZBTB16",
-  "ENSG00000157214" = "STEAP2",
-  "ENSG00000163884" = "KLF15",
-  "ENSG00000178695" = "KCTD12",
-  "ENSG00000148175" = "STOM",
-  "ENSG00000162614" = "NEXN"
-)
-res_df$gene_symbol <- ifelse(res_df$ensembl_id %in% names(known_symbols),
-                             known_symbols[res_df$ensembl_id], "")
+# Pull authoritative HGNC symbols directly from Bioconductor rowData(dds)
+sym_vec <- as.character(rowData(dds)$symbol)
+names(sym_vec) <- rownames(dds)
+res_df$gene_symbol <- ifelse(!is.na(sym_vec[res_df$ensembl_id]) & sym_vec[res_df$ensembl_id] != "",
+                             sym_vec[res_df$ensembl_id], "")
 
 res_df$status <- "Not Significant"
 sig_up <- !is.na(res_df$padj) & res_df$padj < 0.05 & res_df$log2FoldChange >= 1.0
@@ -68,8 +56,8 @@ write.csv(pca_data, file.path(out_dir, "pca_coordinates.csv"), row.names = FALSE
 top20_ids <- head(res_df$ensembl_id[!is.na(res_df$padj)], 20)
 vst_top20 <- as.data.frame(assay(vsd)[top20_ids, ])
 vst_top20$ensembl_id <- rownames(vst_top20)
-vst_top20$label <- ifelse(vst_top20$ensembl_id %in% names(known_symbols),
-                          paste0(known_symbols[vst_top20$ensembl_id], " (", vst_top20$ensembl_id, ")"),
+vst_top20$label <- ifelse(!is.na(sym_vec[vst_top20$ensembl_id]) & sym_vec[vst_top20$ensembl_id] != "",
+                          paste0(sym_vec[vst_top20$ensembl_id], " (", vst_top20$ensembl_id, ")"),
                           vst_top20$ensembl_id)
 write.csv(vst_top20, file.path(out_dir, "vst_top20_degs.csv"), row.names = FALSE)
 

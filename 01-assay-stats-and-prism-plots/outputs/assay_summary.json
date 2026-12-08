@@ -3,8 +3,8 @@
     {
       "compound": "Compound_A (Potent)",
       "ic50_uM": 0.08161332137733165,
-      "ic50_ci95_low": 0.07629498634993814,
-      "ic50_ci95_high": 0.08754262788408106,
+      "ic50_ci95_low": 0.07491070709998573,
+      "ic50_ci95_high": 0.08891565016666206,
       "hill_slope": 1.3612167948535263,
       "bottom_pct": 6.90958619684442,
       "top_pct": 99.99712363207357,
@@ -14,8 +14,8 @@
     {
       "compound": "Compound_B (Moderate)",
       "ic50_uM": 0.7842676840625894,
-      "ic50_ci95_low": 0.7084932998421417,
-      "ic50_ci95_high": 0.861921523700857,
+      "ic50_ci95_low": 0.6746257010333729,
+      "ic50_ci95_high": 0.9117289770056811,
       "hill_slope": 1.0770678449317759,
       "bottom_pct": 10.638426238199871,
       "top_pct": 101.52990660649219,
@@ -25,8 +25,8 @@
     {
       "compound": "Compound_C (Weak)",
       "ic50_uM": 6.2127080318299575,
-      "ic50_ci95_low": 4.4925010869089625,
-      "ic50_ci95_high": 9.64781849847869,
+      "ic50_ci95_low": 3.9508127022307074,
+      "ic50_ci95_high": 9.769569958852115,
       "hill_slope": 0.976273432569468,
       "bottom_pct": 20.44097971809116,
       "top_pct": 100.18020150044366,
@@ -88,14 +88,14 @@
         "treatment": "Compound_B_1.0uM",
         "control": "Vehicle",
         "statistic": 8.344118110930943,
-        "p_value": 5.0919954364125886e-08,
+        "p_value": 4.5810880644481244e-09,
         "stars": "****"
       },
       {
         "treatment": "Compound_C_1.0uM",
         "control": "Vehicle",
         "statistic": 1.105284302007642,
-        "p_value": 0.6424706184421338,
+        "p_value": 0.6424453891915668,
         "stars": "ns"
       }
     ],
@@ -297,7 +297,7 @@
         "treatment": "Compound_A_0.1uM",
         "control": "Vehicle",
         "statistic": 11.126221011064212,
-        "p_value": 1.5840662115351734e-12,
+        "p_value": 3.646638546683789e-12,
         "stars": "****"
       },
       {
@@ -311,14 +311,14 @@
         "treatment": "Compound_B_1.0uM",
         "control": "Vehicle",
         "statistic": 4.05200953608862,
-        "p_value": 0.0015658130198049625,
+        "p_value": 0.0015581020286161706,
         "stars": "**"
       },
       {
         "treatment": "Compound_C_1.0uM",
         "control": "Vehicle",
         "statistic": 0.3699921407587503,
-        "p_value": 0.9875487624348681,
+        "p_value": 0.9875462042941379,
         "stars": "ns"
       }
     ],

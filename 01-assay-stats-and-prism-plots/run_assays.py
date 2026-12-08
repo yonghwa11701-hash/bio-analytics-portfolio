@@ -137,7 +137,12 @@ def plot_dose_response(df: pd.DataFrame, fits: list[dict], out_prefix: Path) -> 
     plt.close(fig)
 
 
-def plot_qpcr_prism(df_qpcr: pd.DataFrame, stats_res: dict, out_prefix: Path) -> None:
+def plot_qpcr_prism(
+    df_qpcr: pd.DataFrame,
+    fc_stats: dict,
+    log2_stats: dict,
+    out_prefix: Path,
+) -> None:
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",
@@ -146,12 +151,13 @@ def plot_qpcr_prism(df_qpcr: pd.DataFrame, stats_res: dict, out_prefix: Path) ->
             "axes.linewidth": 1.2,
         }
     )
-    groups = [d["group"] for d in stats_res["descriptives"]]
-    means = [d["mean"] for d in stats_res["descriptives"]]
-    sds = [d["sd"] for d in stats_res["descriptives"]]
+    groups = [d["group"] for d in fc_stats["descriptives"]]
+    means = [d["mean"] for d in fc_stats["descriptives"]]
+    sds = [d["sd"] for d in fc_stats["descriptives"]]
     palette = ["#6c757d", "#2a9d8f", "#1d3557", "#e76f51", "#e9c46a"]
 
-    stars_map = {row["treatment"]: row["stars"] for row in stats_res["dunnett_vs_control"]}
+    # Significance tests are computed on variance-stabilized log2(FC) / ddCt
+    stars_map = {row["treatment"]: row["stars"] for row in log2_stats["dunnett_vs_control"]}
 
     fig, ax = plt.subplots(figsize=(7.6, 5.0), dpi=300)
     x = np.arange(len(groups))
@@ -202,7 +208,7 @@ def plot_qpcr_prism(df_qpcr: pd.DataFrame, stats_res: dict, out_prefix: Path) ->
     ax.set_xticklabels([g.replace("_", "\n") for g in groups], fontsize=9.5)
     ax.set_ylabel("CDKN1A Relative Expression (2^-ddCt vs Vehicle)", fontsize=10.5, fontweight="bold")
     ax.set_title(
-        f"RT-qPCR Induction (Mean +/- SD, n=6; One-Way ANOVA p = {stats_res['anova']['p_value']:.2e})",
+        f"RT-qPCR Induction (Mean +/- SD, n=6; log2-FC ANOVA p = {log2_stats['anova']['p_value']:.2e})",
         fontsize=11.5,
         fontweight="bold",
     )
@@ -288,9 +294,9 @@ def main() -> None:
     qpcr_stats_fc = run_group_comparison(df_qpcr, value_col="fold_change")
 
     plot_dose_response(df_dr, fits, OUT_DIR / "dose_response_curves")
-    plot_qpcr_prism(df_qpcr, qpcr_stats_fc, OUT_DIR / "qpcr_prism_plot")
+    plot_qpcr_prism(df_qpcr, qpcr_stats_fc, qpcr_stats_log2, OUT_DIR / "qpcr_prism_plot")
     export_excel_workbook(
-        df_dr, fits, df_qpcr, qpcr_stats_fc, OUT_DIR / "wetlab_assay_workbook.xlsx"
+        df_dr, fits, df_qpcr, qpcr_stats_log2, OUT_DIR / "wetlab_assay_workbook.xlsx"
     )
 
     summary = {

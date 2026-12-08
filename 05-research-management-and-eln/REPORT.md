@@ -5,11 +5,11 @@
 ## 1. Wet-Lab Assay Statistics & Dose-Response (`01-assay-stats-and-prism-plots`)
 
 ### 4-Parameter Logistic (4PL) IC50 Summary
-| Compound | IC50 (uM) | 95% Bootstrap CI (uM) | Hill Slope | R^2 |
+| Compound | IC50 (uM) | 95% CI (uM) | Hill Slope | R^2 |
 | :--- | ---: | :---: | ---: | ---: |
-| Compound_A (Potent) | 0.0816 | 0.0763 – 0.0875 | 1.36 | 0.9959 |
-| Compound_B (Moderate) | 0.7843 | 0.7085 – 0.8619 | 1.08 | 0.9913 |
-| Compound_C (Weak) | 6.2127 | 4.4925 – 9.6478 | 0.98 | 0.9796 |
+| Compound_A (Potent) | 0.0816 | 0.0749 – 0.0889 | 1.36 | 0.9959 |
+| Compound_B (Moderate) | 0.7843 | 0.6746 – 0.9117 | 1.08 | 0.9913 |
+| Compound_C (Weak) | 6.2127 | 3.9508 – 9.7696 | 0.98 | 0.9796 |
 
 ### RT-qPCR CDKN1A Relative Expression (Livak $2^{-\Delta\Delta C_t}$)
 - **Recommended Test (assumption-checked on $\log_2$ FC):** One-way ANOVA + Dunnett/Tukey
@@ -18,10 +18,10 @@
 
 | Treatment vs Vehicle | Dunnett Statistic | p-value | Significance |
 | :--- | ---: | ---: | :---: |
-| Compound_A_0.1uM | 14.74 | 0.000e+00 | **** |
-| Compound_A_1.0uM | 22.10 | 0.000e+00 | **** |
-| Compound_B_1.0uM | 8.34 | 5.092e-08 | **** |
-| Compound_C_1.0uM | 1.11 | 6.425e-01 | ns |
+| Compound_A_0.1uM | 14.74 | < 1e-15 | **** |
+| Compound_A_1.0uM | 22.10 | < 1e-15 | **** |
+| Compound_B_1.0uM | 8.34 | 4.581e-09 | **** |
+| Compound_C_1.0uM | 1.11 | 6.424e-01 | ns |
 
 ## 2. Bulk RNA-seq Differential Expression (`02-rnaseq-deseq2-and-genomics`)
 - **Dataset:** airway (Himes et al. 2014, PLOS ONE; Bioconductor)

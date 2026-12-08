@@ -60,7 +60,7 @@ def fit_dose_response(
     p0 = [float(np.min(y_pos)), float(np.max(y_pos)), float(np.median(x_pos)), 1.2]
     bounds = ([0.0, 50.0, 1e-5, 0.2], [50.0, 130.0, 1e4, 6.0])
 
-    popt, _ = optimize.curve_fit(
+    popt, pcov = optimize.curve_fit(
         four_param_logistic, x_pos, y_pos, p0=p0, bounds=bounds, maxfev=10000
     )
     bottom, top, ic50, hill = [float(v) for v in popt]
@@ -70,33 +70,13 @@ def fit_dose_response(
     ss_tot = float(np.sum((y_pos - np.mean(y_pos)) ** 2))
     r2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0
 
-    # Residual-preserving stratified bootstrap by concentration
-    rng = np.random.default_rng(seed)
-    boot_ic50s: list[float] = []
-    unique_c = np.unique(x_pos)
-    idx_by_c = [np.where(x_pos == c)[0] for c in unique_c]
-
-    for _ in range(n_boot):
-        sampled_idx = np.concatenate(
-            [rng.choice(idxs, size=len(idxs), replace=True) for idxs in idx_by_c]
-        )
-        try:
-            b_popt, _ = optimize.curve_fit(
-                four_param_logistic,
-                x_pos[sampled_idx],
-                y_pos[sampled_idx],
-                p0=popt,
-                bounds=bounds,
-                maxfev=4000,
-            )
-            boot_ic50s.append(float(b_popt[2]))
-        except RuntimeError:
-            continue
-
-    if len(boot_ic50s) >= 20:
-        ci_low, ci_high = [float(v) for v in np.percentile(boot_ic50s, [2.5, 97.5])]
-    else:
-        ci_low, ci_high = ic50, ic50
+    # Student-t log-scale asymptotic 95% CI (GraphPad Prism standard for logIC50)
+    dof = max(len(x_pos) - 4, 1)
+    t_crit = float(stats.t.ppf(0.975, dof))
+    se_ic50 = float(np.sqrt(max(pcov[2, 2], 0.0)))
+    se_log_ic50 = se_ic50 / max(ic50, 1e-12)
+    ci_low = float(ic50 * np.exp(-t_crit * se_log_ic50))
+    ci_high = float(ic50 * np.exp(t_crit * se_log_ic50))
 
     return DoseResponseFit(
         compound=compound,

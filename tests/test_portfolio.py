@@ -139,3 +139,14 @@ def test_generated_pipeline_outputs_exist_and_are_valid():
     rnaseq = json.loads((ROOT / "02-rnaseq-deseq2-and-genomics/outputs/rnaseq_metrics.json").read_text())
     assert rnaseq["metadata"]["n_genes_tested"] > 10000
     assert rnaseq["metadata"]["n_up_lfc1"] > 100
+
+    # Cross-check Python ANOVA F-statistic against independent R aov() output
+    assay_sum = json.loads((ROOT / "01-assay-stats-and-prism-plots/outputs/assay_summary.json").read_text())
+    r_tukey = pd.read_csv(ROOT / "01-assay-stats-and-prism-plots/outputs/r_tukey_verification.csv")
+    py_f = assay_sum["qpcr_stats_log2_fc"]["anova"]["F"]
+    r_f = float(r_tukey["anova_F"].iloc[0])
+    assert abs(py_f - r_f) < 1e-4, f"Python F ({py_f}) != R F ({r_f})"
+
+    # Verify Bioconductor rowData HGNC symbols populated for top DEGs
+    vst20 = pd.read_csv(ROOT / "02-rnaseq-deseq2-and-genomics/outputs/vst_top20_degs.csv")
+    assert vst20["label"].str.contains(r"\(ENSG").sum() >= 18

@@ -22,7 +22,7 @@ def main() -> None:
         "## 1. Wet-Lab Assay Statistics & Dose-Response (`01-assay-stats-and-prism-plots`)",
         "",
         "### 4-Parameter Logistic (4PL) IC50 Summary",
-        "| Compound | IC50 (uM) | 95% Bootstrap CI (uM) | Hill Slope | R^2 |",
+        "| Compound | IC50 (uM) | 95% CI (uM) | Hill Slope | R^2 |",
         "| :--- | ---: | :---: | ---: | ---: |",
     ]
     for f in p1["dose_response_fits"]:
@@ -44,8 +44,9 @@ def main() -> None:
         "| :--- | ---: | ---: | :---: |",
     ]
     for row in qpcr["dunnett_vs_control"]:
+        p_str = "< 1e-15" if row["p_value"] < 1e-15 else f"{row['p_value']:.3e}"
         lines.append(
-            f"| {row['treatment']} | {row['statistic']:.2f} | {row['p_value']:.3e} | {row['stars']} |"
+            f"| {row['treatment']} | {row['statistic']:.2f} | {p_str} | {row['stars']} |"
         )
 
     m2 = p2["metadata"]

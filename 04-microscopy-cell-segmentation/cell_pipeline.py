@@ -115,6 +115,7 @@ def segment_nuclei_watershed(
     markers = ndi.label(markers > 0)[0]
 
     labels = segmentation.watershed(-distance_smooth, markers, mask=binary)
+    labels = segmentation.clear_border(labels)
     labels = morphology.remove_small_objects(labels, max_size=min_area_px - 1)
     labels, _, _ = segmentation.relabel_sequential(labels)
     return labels
