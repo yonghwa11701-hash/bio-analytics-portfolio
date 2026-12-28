@@ -35,3 +35,7 @@ make project4   # Real Moffat 2006 fluorescence + Ruifrok 2001 IHC + synthetic K
 make report     # Compile authoritative REPORT.md from pipeline JSON outputs
 make test       # Run pytest unit, regression, and cross-language verification suite
 ```
+
+## Licence
+
+The code is released under the [MIT License](LICENSE). The third-party datasets and images listed above keep their own terms and are not covered by it.
