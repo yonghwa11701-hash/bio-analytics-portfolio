@@ -1,6 +1,6 @@
 # Bio-Analytics Portfolio: Molecular & Cell Biology + Genomics
 
-A reproducible, end-to-end portfolio implementing the essential analytical skills and software workflows used in modern molecular biology, cell biology, and genomics laboratories—benchmarked on **real published public datasets** (NCBI GenBank/RefSeq, Bioconductor `airway`, Livak & Schmittgen RT-qPCR, Moffat et al. fluorescence microscopy, and Ruifrok & Johnston H&E/DAB IHC) alongside synthetic ground-truth verification tests.
+Worked examples of common lab analyses: assay statistics, RNA-seq, sequence analysis and microscopy. Each uses published public data, and some add synthetic data with a known answer to check the method.
 
 ## Real Published Datasets & Tool Coverage Matrix
 
