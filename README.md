@@ -2,15 +2,15 @@
 
 Worked examples of common lab analyses: assay statistics, RNA-seq, sequence analysis and microscopy. Each uses published public data, and some add synthetic data with a known answer to check the method.
 
-## Real Published Datasets & Tool Coverage Matrix
+## Datasets and tools
 
-| Module | Real Published Benchmark Dataset(s) | Lab-Software Equivalents | Implementation |
+| Module | Dataset | Lab-Software Equivalents | Implementation |
 | :--- | :--- | :--- | :--- |
 | **`01-assay-stats-and-prism-plots/`** | **Livak & Schmittgen (2001)** *Methods* / **Ahmed & Kim (2018)** *PeerJ* (`ct1.csv`, real human brain vs. kidney *c-myc*/*GAPDH* RT-qPCR) + synthetic 4PL ground truth | GraphPad Prism, R (`ggplot2`), Excel, Python | 4PL IC50 with Prism log-scale Student-$t$ 95% CIs, Livak $2^{-\Delta\Delta C_t}$ cross-verified between Python & R (`aov`/`TukeyHSD`), formatted multi-sheet `.xlsx` |
 | **`02-rnaseq-deseq2-and-genomics/`** | **Himes et al. (2014)** *PLOS ONE* (`airway`, GEO `GSE52778`, 8 paired human airway smooth-muscle samples) | R / Bioconductor (`DESeq2`), `ggplot2` | Paired `~ cell + dex` negative-binomial GLM, `rowData` HGNC annotation, Volcano, PCA QC, MA plot, Python VST Z-score heatmap |
 | **`03-sequence-plasmid-and-phylogeny/`** | **NCBI GenBank `U55762.1`** (real `pEGFP-N1`, 4,733 bp mammalian expression plasmid) + **7 NCBI RefSeq vertebrate *MT-CYB* orthologs** (`1,137 bp` codon-aligned) | SnapGene, Geneious Prime, BLAST, MEGA | Circular plasmid ORF finder (`EGFP` 239 aa, `KanR/NeoR` 264 aa), restriction digests (Type II + Type IIS both strands) & virtual 1% agarose gel, Smith-Waterman Sanger alignment, Jukes-Cantor + UPGMA phylogeny & Newick export |
-| **`04-microscopy-cell-segmentation/`** | **Moffat et al. (2006)** *Cell* (CC-0 real human fluorescence mitosis) + **Ruifrok & Johnston (2001)** (real colon H&E/DAB IHC) + 6-FOV synthetic Ki-67 ground truth | ImageJ / FIJI, QuPath, `scikit-image` | SNR-gated Otsu + watershed nuclear segmentation, HED color deconvolution (`rgb2hed`), mitotic & DAB+ quantification, plus crash-safe FIJI `.ijm` macro |
-| **`05-research-management-and-eln/`** | Zero-hand-typed automated reporting + full BibTeX library | Zotero, Benchling / Obsidian ELN | Zotero-ready `methods_library.bib`, ELN markdown template, auto-compiled `REPORT.md` |
+| **`04-microscopy-cell-segmentation/`** | **Moffat et al. (2006)** *Cell* (CC-0 real human fluorescence mitosis) + **Ruifrok & Johnston (2001)** (real colon H&E/DAB IHC) + 6-FOV synthetic Ki-67 ground truth | ImageJ / FIJI, QuPath, `scikit-image` | SNR-gated Otsu + watershed nuclear segmentation, HED color deconvolution (`rgb2hed`), mitotic & DAB+ quantification, plus FIJI `.ijm` macro |
+| **`05-research-management-and-eln/`** | Report built from the analysis output + full BibTeX library | Zotero, Benchling / Obsidian ELN | Zotero-ready `methods_library.bib`, ELN markdown template, auto-compiled `REPORT.md` |
 
 ## Quick Start
 
